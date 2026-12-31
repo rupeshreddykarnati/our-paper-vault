@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#241914" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Our Paper Vault — For Sneha, my Clover</title>
+  <meta name="description" content="A vintage digital love letter and keepsake folio sealed for 1 January 2027." />
+
+  <!-- Classic Vintage Typography: Cormorant Garamond, Playfair Display, Pinyon Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <!-- Subtle antique paper noise & warm vignette overlays -->
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Floating background clovers & tiny hearts -->
+  <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+
+  <!-- ===================================================
+       SCREEN 1: SINGLE PASSPHRASE GATE (CALLING CARD)
+       =================================================== -->
+  <section class="screen password-screen active" id="passwordScreen" aria-label="Our Paper Vault Passphrase Gate">
+    <div class="calling-card" id="callingCard">
+      <!-- Corner hairline ticks -->
+      <svg class="card-corner card-corner-tl" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="M2 24 V8 Q2 2 8 2 H24"/>
+        <circle cx="8" cy="8" r="1.4" fill="currentColor"/>
+      </svg>
+      <svg class="card-corner card-corner-tr" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="M2 24 V8 Q2 2 8 2 H24"/>
+        <circle cx="8" cy="8" r="1.4" fill="currentColor"/>
+      </svg>
+      <svg class="card-corner card-corner-bl" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="M2 24 V8 Q2 2 8 2 H24"/>
+        <circle cx="8" cy="8" r="1.4" fill="currentColor"/>
+      </svg>
+      <svg class="card-corner card-corner-br" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="M2 24 V8 Q2 2 8 2 H24"/>
+        <circle cx="8" cy="8" r="1.4" fill="currentColor"/>
+      </svg>
+
+      <svg class="gate-clover-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+        <path d="M20 19 C20 11, 11 7, 11 14 C11 18, 16 19, 20 19 Z"/>
+        <path d="M20 19 C28 19, 32 10, 25 10 C21 10, 20 15, 20 19 Z"/>
+        <path d="M20 20 C20 28, 29 32, 29 25 C29 21, 24 20, 20 20 Z"/>
+        <path d="M20 20 C12 20, 8 29, 15 29 C19 29, 20 24, 20 20 Z"/>
+        <path d="M20 21 C20 28, 18 33, 16 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+
+      <p class="gate-kicker">Private Keepsake Folio</p>
+      <h1 class="gate-title">Our Paper Vault</h1>
+      <p class="gate-subtitle">For Sneha, my Clover</p>
+
+      <div class="ornate-divider gate-divider" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#b5945b">
+          <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/>
+        </svg>
+      </div>
+
+      <p class="gate-hint">
+        Hint: <strong>Your nickname + the day I proposed</strong>
+      </p>
+
+      <form class="password-form" id="passwordForm" autocomplete="off">
+        <div class="password-input-wrap">
+          <input
+            type="password"
+            id="passwordInput"
+            class="password-input"
+            placeholder="Whisper the passphrase..."
+            aria-label="Enter the vault passphrase"
+            required
+          />
+          <button
+            type="button"
+            class="toggle-pw-btn"
+            id="togglePwBtn"
+            aria-label="Show passphrase"
+            title="Show or hide passphrase"
+          >
+            <svg id="eyeOpenIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg id="eyeClosedIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+              <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 5c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19"/>
+              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
+        </div>
+
+        <button type="submit" class="btn-burgundy">Unlock Vault</button>
+        <p class="gate-error" id="gateError" role="alert"></p>
+      </form>
+
+      <p class="gate-volume-tip">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <span>For a warmer experience, please turn up your device volume.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       SCREEN 2: 3D VINTAGE ENVELOPE OPENING
+       =================================================== -->
+  <section class="screen opening-screen" id="openingScreen" aria-label="Vintage Envelope">
+    <p class="opening-subtitle">Our Paper Vault</p>
+
+    <div class="envelope-stage">
+      <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="Break the wax seal to open the envelope">
+        <!-- Back -->
+        <div class="envelope-back"></div>
+
+        <!-- Rising Letter Card -->
+        <div class="envelope-letter-card">
+          <svg class="card-ornament" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path d="M20 20 C20 12, 12 8, 12 14 C12 18, 16 20, 20 20 Z" fill="currentColor" fill-opacity="0.18"/>
+            <path d="M20 20 C28 20, 32 12, 26 12 C22 12, 20 16, 20 20 Z" fill="currentColor" fill-opacity="0.18"/>
+            <path d="M20 20 C20 28, 28 32, 28 26 C28 22, 24 20, 20 20 Z" fill="currentColor" fill-opacity="0.18"/>
+            <path d="M20 20 C12 20, 8 28, 14 28 C18 28, 20 24, 20 20 Z" fill="currentColor" fill-opacity="0.18"/>
+            <path d="M20 20 C20 26, 19 32, 17 35" stroke-linecap="round"/>
+          </svg>
+          <div class="card-title">My dearest Clover</div>
+          <div class="card-date">1 January 2027</div>
+        </div>
+
+        <!-- Side Flaps -->
+        <div class="envelope-front-left"></div>
+        <div class="envelope-front-right"></div>
+
+        <!-- Bottom Flap with Recipient Address -->
+        <div class="envelope-front-bottom">
+          <div class="envelope-address">
+            <div class="envelope-to-label">To:</div>
+            <div class="envelope-recipient">Sneha, my Clover</div>
+          </div>
+        </div>
+
+        <!-- Gold decorative hairline across bottom V -->
+        <svg class="envelope-gold-trim" viewBox="0 0 420 284" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 284 L210 125 L420 284" fill="none" stroke="rgba(181, 148, 91, 0.45)" stroke-width="1.2"/>
+        </svg>
+
+        <!-- Postmark Stamp -->
+        <svg class="postmark-stamp" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="44" fill="none" stroke="#6e1f2a" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <circle cx="50" cy="50" r="35" fill="none" stroke="#6e1f2a" stroke-width="1.2"/>
+          <line x1="16" y1="40" x2="84" y2="40" stroke="#6e1f2a" stroke-width="1"/>
+          <line x1="16" y1="60" x2="84" y2="60" stroke="#6e1f2a" stroke-width="1"/>
+          <text x="50" y="33" text-anchor="middle" font-family="Playfair Display, serif" font-size="8.5" letter-spacing="1.6" fill="#6e1f2a">NEW YEAR</text>
+          <text x="50" y="54" text-anchor="middle" font-family="Playfair Display, serif" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#6e1f2a">1 JAN 2027</text>
+          <text x="50" y="72" text-anchor="middle" font-family="Playfair Display, serif" font-size="7.5" letter-spacing="1.4" fill="#6e1f2a">WITH LOVE</text>
+        </svg>
+
+        <!-- Top Flap (3D Flip) -->
+        <div class="envelope-flap">
+          <div class="flap-outer"></div>
+          <div class="flap-inner"></div>
+        </div>
+
+        <!-- 3D Burgundy Wax Seal with Embossed Four-Leaf Clover -->
+        <button class="wax-seal-btn" id="waxSealBtn" type="button" aria-label="Break the wax seal to open">
+          <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
+            <defs>
+              <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#a63242"/>
+                <stop offset="52%" stop-color="#7c202d"/>
+                <stop offset="100%" stop-color="#4e111a"/>
+              </radialGradient>
+              <radialGradient id="waxInner" cx="55%" cy="55%" r="60%">
+                <stop offset="0%" stop-color="#691924"/>
+                <stop offset="100%" stop-color="#8b2635"/>
+              </radialGradient>
+            </defs>
+            <path d="M50 4 C62 3, 73 7, 81 16 C89 24, 96 35, 95 49 C96 63, 90 76, 80 84 C70 93, 57 96, 44 95 C31 94, 19 88, 12 77 C4 65, 4 50, 7 37 C11 23, 21 12, 34 7 C40 5, 45 4, 50 4 Z" fill="url(#waxGrad)"/>
+            <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255, 215, 200, 0.22)" stroke-width="1.5"/>
+            <circle cx="50" cy="50" r="32" fill="url(#waxInner)" stroke="#481018" stroke-width="1.2"/>
+            <g transform="translate(50 49)" fill="rgba(246, 239, 226, 0.85)" stroke="rgba(60, 12, 18, 0.65)" stroke-width="1">
+              <path d="M0 -1 C-8 -11, -18 -2, -8 4 C-4 6, -1 2, 0 -1 Z" transform="rotate(-15)"/>
+              <path d="M0 -1 C8 -11, 18 -2, 8 4 C4 6, 1 2, 0 -1 Z" transform="rotate(15)"/>
+              <path d="M0 1 C-8 11, -18 2, -8 -4 C-4 -6, -1 -2, 0 1 Z" transform="rotate(-15)"/>
+              <path d="M0 1 C8 11, 18 2, 8 -4 C4 -6, 1 -2, 0 1 Z" transform="rotate(15)"/>
+              <path d="M0 4 C0 12, -2 17, -5 21" fill="none" stroke="rgba(246, 239, 226, 0.85)" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+
+      <button class="open-hint" id="openHintBtn" type="button">Break the seal to open</button>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       SCREEN 3: MAIN EXPERIENCE WITH RIBBON TAB BAR
+       =================================================== -->
+  <main class="main-letter-page" id="mainLetterPage">
+    <!-- Slim Antique Brass / Parchment Ribbon Tab Bar -->
+    <nav class="ribbon-nav" aria-label="Vault Sections">
+      <div class="ribbon-inner">
+        <div class="ribbon-brand" aria-hidden="true">
+          <svg class="ribbon-clover" viewBox="0 0 40 40" fill="currentColor">
+            <path d="M20 19 C20 11, 11 7, 11 14 C11 18, 16 19, 20 19 Z"/>
+            <path d="M20 19 C28 19, 32 10, 25 10 C21 10, 20 15, 20 19 Z"/>
+            <path d="M20 20 C20 28, 29 32, 29 25 C29 21, 24 20, 20 20 Z"/>
+            <path d="M20 20 C12 20, 8 29, 15 29 C19 29, 20 24, 20 20 Z"/>
+            <path d="M20 21 C20 28, 18 33, 16 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Our Paper Vault</span>
+        </div>
+
+        <div class="ribbon-tabs" role="tablist" aria-label="Paper Vault Tabs">
+          <button class="ribbon-tab active" role="tab" id="tab-letter" aria-selected="true" aria-controls="panel-letter" data-tab="letter" type="button">
+            The Letter
+          </button>
+          <span class="ribbon-sep" aria-hidden="true">◆</span>
+          <button class="ribbon-tab" role="tab" id="tab-timeline" aria-selected="false" aria-controls="panel-timeline" data-tab="timeline" type="button" tabindex="-1">
+            Our Timeline
+          </button>
+          <span class="ribbon-sep" aria-hidden="true">◆</span>
+          <button class="ribbon-tab" role="tab" id="tab-openwhen" aria-selected="false" aria-controls="panel-openwhen" data-tab="openwhen" type="button" tabindex="-1">
+            Open When…
+          </button>
+          <span class="ribbon-sep" aria-hidden="true">◆</span>
+          <button class="ribbon-tab" role="tab" id="tab-promises" aria-selected="false" aria-controls="panel-promises" data-tab="promises" type="button" tabindex="-1">
+            Little Promises
+          </button>
+          <span class="ribbon-sep" aria-hidden="true">◆</span>
+          <button class="ribbon-tab" role="tab" id="tab-time" aria-selected="false" aria-controls="panel-time" data-tab="time" type="button" tabindex="-1">
+            Our Time
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="page-container">
+      <!-- Masthead -->
+      <header class="masthead">
+        <p class="masthead-kicker">Delivered on 1 January 2027</p>
+        <h1 class="masthead-title">Our Paper Vault</h1>
+        <div class="ornate-divider" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#6e1f2a">
+            <path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 2.5 4.5 6.8 4.5c2.1 0 3.7 1.2 5.2 3 1.5-1.8 3.1-3 5.2-3 4.3 0 6.3 4 4.3 8-2.5 4.15-9.5 8.5-9.5 8.5z"/>
+          </svg>
+        </div>
+      </header>
+
+      <!-- =====================================
+           TAB 1: THE LETTER
+           ===================================== -->
+      <section class="tab-panel active" id="panel-letter" role="tabpanel" aria-labelledby="tab-letter">
+        <article class="letter-sheet" aria-label="Love Letter to Sneha">
+          <!-- Ornate SVG Corner Flourishes -->
+          <svg class="corner-flourish corner-tl" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M4 56 V16 Q4 4 16 4 H56"/>
+            <path d="M12 36 V20 Q12 12 20 12 H36"/>
+            <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+          </svg>
+          <svg class="corner-flourish corner-tr" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M4 56 V16 Q4 4 16 4 H56"/>
+            <path d="M12 36 V20 Q12 12 20 12 H36"/>
+            <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+          </svg>
+          <svg class="corner-flourish corner-bl" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M4 56 V16 Q4 4 16 4 H56"/>
+            <path d="M12 36 V20 Q12 12 20 12 H36"/>
+            <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+          </svg>
+          <svg class="corner-flourish corner-br" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M4 56 V16 Q4 4 16 4 H56"/>
+            <path d="M12 36 V20 Q12 12 20 12 H36"/>
+            <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+          </svg>
+
+          <p class="letter-date reveal-item">1 January 2027</p>
+          <h2 class="letter-salutation reveal-item">My dearest Clover,</h2>
+
+          <p class="letter-paragraph reveal-item">
+            If you're reading this, we've finally made it to a new year. And before anything else, I want you to know how happy I am that December brought us to this little chapter called us.
+          </p>
+
+          <p class="letter-paragraph reveal-item">
+            I still keep 30 September close — the day I gathered the courage to propose to you. And then came 19 December, the day we officially became a couple. Two dates I hope we always treasure, because they mark the quiet, beautiful beginning of something I want to take care of.
+          </p>
+
+          <p class="letter-paragraph reveal-item">
+            You gave me a love letter written in the old-fashioned way. I kept thinking about how special it felt to receive something made with your own hands and your own words. So I wanted to give you something you could open in your own time — a small letter from me, folded in ink and pixels, hidden away until this year began.
+          </p>
+
+          <p class="letter-paragraph reveal-item">
+            I don't know everything this year will bring. There may be busy days, silly arguments, unexpected surprises, and moments when life gets a little difficult. But I hope we keep making room for each other through all of it. I want more laughter, more long conversations, more little traditions, and more memories that belong only to us.
+          </p>
+
+          <p class="letter-paragraph reveal-item">
+            Thank you for becoming one of the sweetest parts of my days. I hope I can make you feel as cherished as you make me feel. And whenever you need a reminder, come back to this letter: I'm really glad it's you.
+          </p>
+
+          <p class="letter-closing reveal-item">
+            Here's to our first New Year together, and to all the pages we haven't written yet.
+          </p>
+
+          <div class="letter-signature-block reveal-item">
+            <p class="sig-label">With all my love,</p>
+            <p class="sig-name">Your favourite person</p>
+          </div>
+
+          <p class="letter-ps reveal-item">
+            P.S. If time could keep one thing safe, I'd ask it to keep this little us.
+          </p>
+        </article>
+
+        <!-- Final New Year Message -->
+        <section class="final-frame reveal-item" aria-label="New Year Message">
+          <p class="section-kicker">1 January 2027</p>
+          <h2 class="final-heading">Happy New Year, Sneha</h2>
+          <p class="final-message">
+            May 2027 be gentle, bright, and full of moments we'll want to keep forever. Thank you for being my Clover.
+          </p>
+          <div class="final-actions">
+            <button class="btn-outline" id="resealBtn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              Re-seal Envelope
+            </button>
+            <button class="btn-outline btn-quiet" id="lockVaultBtn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+              Lock Vault
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <!-- =====================================
+           TAB 2: OUR TIMELINE
+           ===================================== -->
+      <section class="tab-panel" id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline" hidden>
+        <div class="section-block folio-panel">
+          <div class="section-heading">
+            <p class="section-kicker">Our Story So Far</p>
+            <h2 class="section-title">Two dates, one beautiful beginning.</h2>
+            <div class="ornate-divider botanical-divider" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 40 40" fill="#b5945b">
+                <path d="M20 19 C20 11, 11 7, 11 14 C11 18, 16 19, 20 19 Z"/>
+                <path d="M20 19 C28 19, 32 10, 25 10 C21 10, 20 15, 20 19 Z"/>
+                <path d="M20 20 C20 28, 29 32, 29 25 C29 21, 24 20, 20 20 Z"/>
+                <path d="M20 20 C12 20, 8 29, 15 29 C19 29, 20 24, 20 20 Z"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <!-- Milestone 1 -->
+            <div class="timeline-item reveal-item">
+              <div class="timeline-marker" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 2.5 4.5 6.8 4.5c2.1 0 3.7 1.2 5.2 3 1.5-1.8 3.1-3 5.2-3 4.3 0 6.3 4 4.3 8-2.5 4.15-9.5 8.5-9.5 8.5z"/>
+                </svg>
+              </div>
+              <div class="timeline-card">
+                <p class="timeline-date">30 September 2026 · Around 12:45 PM</p>
+                <h3 class="timeline-title">The Proposal</h3>
+                <p class="timeline-desc">Around 12:45 PM — the day I gathered the courage to propose to you.</p>
+              </div>
+            </div>
+
+            <!-- Milestone 2 -->
+            <div class="timeline-item reveal-item">
+              <div class="timeline-marker" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 40 40" fill="currentColor">
+                  <path d="M20 19 C20 11, 11 7, 11 14 C11 18, 16 19, 20 19 Z"/>
+                  <path d="M20 19 C28 19, 32 10, 25 10 C21 10, 20 15, 20 19 Z"/>
+                  <path d="M20 20 C20 28, 29 32, 29 25 C29 21, 24 20, 20 20 Z"/>
+                  <path d="M20 20 C12 20, 8 29, 15 29 C19 29, 20 24, 20 20 Z"/>
+                </svg>
+              </div>
+              <div class="timeline-card">
+                <p class="timeline-date">19 December 2026 · 6:02 PM</p>
+                <h3 class="timeline-title">Officially Us</h3>
+                <p class="timeline-desc">At 6:02 PM, you said yes and we officially became a couple.</p>
+              </div>
+            </div>
+
+            <!-- Milestone 3 -->
+            <div class="timeline-item reveal-item">
+              <div class="timeline-marker" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <path d="M3 7l9 6 9-6"/>
+                </svg>
+              </div>
+              <div class="timeline-card">
+                <p class="timeline-date">1 January 2027</p>
+                <h3 class="timeline-title">Our Paper Vault</h3>
+                <p class="timeline-desc">The day you open this digital letter at the start of our first New Year.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="panel-quiet-note">
+            Two dates kept safe, and every page still waiting to be written.
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================
+           TAB 3: OPEN WHEN…
+           ===================================== -->
+      <section class="tab-panel" id="panel-openwhen" role="tabpanel" aria-labelledby="tab-openwhen" hidden>
+        <div class="section-block folio-panel">
+          <div class="section-heading">
+            <p class="section-kicker">Five Sealed Notes</p>
+            <h2 class="section-title">Open When…</h2>
+            <p class="section-subtitle">
+              Break a wax seal whenever a moment calls for a quiet reminder.
+            </p>
+            <div class="ornate-divider botanical-divider" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b5945b" stroke-width="1.6">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="M3 7l9 6 9-6"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="openwhen-grid" id="openWhenGrid">
+            <!-- Populated cleanly from script.js so each mini envelope has full 3D flap + wax seal animation -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================
+           TAB 4: LITTLE PROMISES
+           ===================================== -->
+      <section class="tab-panel" id="panel-promises" role="tabpanel" aria-labelledby="tab-promises" hidden>
+        <div class="section-block">
+          <div class="section-heading">
+            <p class="section-kicker">For All The Days Ahead</p>
+            <h2 class="section-title">Little Promises</h2>
+            <p class="section-subtitle">
+              Tap any line to press a gold clover seal beside it.
+            </p>
+          </div>
+
+          <article class="keepsake-sheet" aria-label="Handwritten Keepsake Checklist">
+            <svg class="corner-flourish corner-tl" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M4 56 V16 Q4 4 16 4 H56"/>
+              <path d="M12 36 V20 Q12 12 20 12 H36"/>
+              <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+            </svg>
+            <svg class="corner-flourish corner-tr" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M4 56 V16 Q4 4 16 4 H56"/>
+              <path d="M12 36 V20 Q12 12 20 12 H36"/>
+              <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+            </svg>
+            <svg class="corner-flourish corner-bl" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M4 56 V16 Q4 4 16 4 H56"/>
+              <path d="M12 36 V20 Q12 12 20 12 H36"/>
+              <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+            </svg>
+            <svg class="corner-flourish corner-br" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M4 56 V16 Q4 4 16 4 H56"/>
+              <path d="M12 36 V20 Q12 12 20 12 H36"/>
+              <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+            </svg>
+
+            <div class="keepsake-meta">
+              <span class="keepsake-script-heading">Kept between us</span>
+              <span class="keepsake-count" id="promiseCount">0 of 5 sealed</span>
+            </div>
+
+            <ul class="promise-checklist" id="promiseChecklist">
+              <!-- Populated and persisted via localStorage in script.js -->
+            </ul>
+
+            <div class="keepsake-footer">
+              <p class="keepsake-footnote">Your seals stay saved safely on this device.</p>
+              <button class="text-action-btn" id="clearPromisesBtn" type="button">Clear seals</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =====================================
+           TAB 5: OUR TIME
+           ===================================== -->
+      <section class="tab-panel" id="panel-time" role="tabpanel" aria-labelledby="tab-time" hidden>
+        <div class="section-block folio-panel">
+          <div class="section-heading">
+            <p class="section-kicker">An Antique Keepsake Calendar</p>
+            <h2 class="section-title">Our Time</h2>
+            <p class="section-subtitle">
+              Live moments gathered since the two dates that began our story.
+            </p>
+          </div>
+
+          <div class="timepieces-grid">
+            <!-- Counter 1: 30 September 2026 -->
+            <div class="timepiece-card reveal-item" id="counterProposalCard">
+              <div class="pocket-watch-crown" aria-hidden="true">
+                <svg viewBox="0 0 64 26" width="64" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="32" cy="11" r="8"/>
+                  <rect x="25" y="18" width="14" height="7" rx="2" fill="#d4bc8b" stroke="#8c6d38"/>
+                </svg>
+              </div>
+              <div class="pocket-watch-bezel">
+                <svg class="watch-dial-ticks" viewBox="0 0 200 200" aria-hidden="true">
+                  <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(181,148,91,0.55)" stroke-width="1.2"/>
+                  <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(181,148,91,0.3)" stroke-width="1" stroke-dasharray="2 6"/>
+                  <!-- Twelve antique ticks -->
+                  <g stroke="#8c6d38" stroke-width="1.6" stroke-linecap="round">
+                    <line x1="100" y1="10" x2="100" y2="20"/>
+                    <line x1="100" y1="180" x2="100" y2="190"/>
+                    <line x1="10" y1="100" x2="20" y2="100"/>
+                    <line x1="180" y1="100" x2="190" y2="100"/>
+                  </g>
+                  <!-- Subtle sweeping second hand -->
+                  <g class="watch-second-hand" id="proposalSecondHand">
+                    <line x1="100" y1="108" x2="100" y2="24" stroke="#8b2635" stroke-width="1.2" stroke-opacity="0.35" stroke-linecap="round"/>
+                    <circle cx="100" cy="100" r="3" fill="#b5945b" opacity="0.55"/>
+                  </g>
+                </svg>
+
+                <div class="watch-inner-content">
+                  <p class="watch-kicker">30 Sep 2026 · ~12:45 PM</p>
+                  <h3 class="watch-title">Since I Proposed</h3>
+                  <p class="watch-mode-label" id="proposalModeLabel">Elapsed time</p>
+
+                  <div class="counter-readout" aria-live="off">
+                    <div class="counter-unit">
+                      <span class="counter-value" id="proposalDays">0</span>
+                      <span class="counter-label">Days</span>
+                    </div>
+                    <div class="counter-unit">
+                      <span class="counter-value" id="proposalHours">00</span>
+                      <span class="counter-label">Hours</span>
+                    </div>
+                    <div class="counter-unit">
+                      <span class="counter-value" id="proposalMinutes">00</span>
+                      <span class="counter-label">Mins</span>
+                    </div>
+                    <div class="counter-unit">
+                      <span class="counter-value" id="proposalSeconds">00</span>
+                      <span class="counter-label">Secs</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="watch-caption">The day I gathered the courage to propose to you.</p>
+            </div>
+
+            <!-- Counter 2: 19 December 2026 -->
+            <div class="timepiece-card reveal-item" id="counterCoupleCard">
+              <div class="pocket-watch-crown" aria-hidden="true">
+                <svg viewBox="0 0 64 26" width="64" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="32" cy="11" r="8"/>
+                  <rect x="25" y="18" width="14" height="7" rx="2" fill="#d4bc8b" stroke="#8c6d38"/>
+                </svg>
+              </div>
+              <div class="pocket-watch-bezel">
+                <svg class="watch-dial-ticks" viewBox="0 0 200 200" aria-hidden="true">
+                  <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(181,148,91,0.55)" stroke-width="1.2"/>
+                  <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(181,148,91,0.3)" stroke-width="1" stroke-dasharray="2 6"/>
+                  <g stroke="#8c6d38" stroke-width="1.6" stroke-linecap="round">
+                    <line x1="100" y1="10" x2="100" y2="20"/>
+                    <line x1="100" y1="180" x2="100" y2="190"/>
+                    <line x1="10" y1="100" x2="20" y2="100"/>
+                    <line x1="180" y1="100" x2="190" y2="100"/>
+                  </g>
+                  <g class="watch-second-hand" id="coupleSecondHand">
+                    <line x1="100" y1="108" x2="100" y2="24" stroke="#8b2635" stroke-width="1.2" stroke-opacity="0.35" stroke-linecap="round"/>
+                    <circle cx="100" cy="100" r="3" fill="#b5945b" opacity="0.55"/>
+                  </g>
+                </svg>
+
+                <div class="watch-inner-content">
+                  <p class="watch-kicker">19 Dec 2026 · 6:02 PM</p>
+                  <h3 class="watch-title">Officially Us</h3>
+                  <p class="watch-mode-label" id="coupleModeLabel">Elapsed time</p>
+
+                  <div class="counter-readout" aria-live="off">
+                    <div class="counter-unit">
+                      <span class="counter-value" id="coupleDays">0</span>
+                      <span class="counter-label">Days</span>
+                    </div>
+                    <div class="counter-unit">
+                      <span class="counter-value" id="coupleHours">00</span>
+                      <span class="counter-label">Hours</span>
+                    </div>
+                    <div class="counter-unit">
+                      <span class="counter-value" id="coupleMinutes">00</span>
+                      <span class="counter-label">Mins</span>
+                    </div>
+                    <div class="counter-unit">
+                      <span class="counter-value" id="coupleSeconds">00</span>
+                      <span class="counter-label">Secs</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="watch-caption">At 6:02 PM, you said yes and we officially became a couple.</p>
+            </div>
+          </div>
+
+          <div class="ornate-divider botanical-divider time-divider" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 40 40" fill="#6e1f2a">
+              <path d="M20 19 C20 11, 11 7, 11 14 C11 18, 16 19, 20 19 Z"/>
+              <path d="M20 19 C28 19, 32 10, 25 10 C21 10, 20 15, 20 19 Z"/>
+              <path d="M20 20 C20 28, 29 32, 29 25 C29 21, 24 20, 20 20 Z"/>
+              <path d="M20 20 C12 20, 8 29, 15 29 C19 29, 20 24, 20 20 Z"/>
+            </svg>
+          </div>
+
+          <p class="our-time-closing">Still counting every page with you.</p>
+        </div>
+      </section>
+
+      <footer class="footer-note">
+        Made with love for Sneha, my Clover — folded in ink and pixels.
+      </footer>
+    </div>
+  </main>
+
+  <!-- ===================================================
+       OPEN WHEN… UNFOLDED NOTE MODAL
+       =================================================== -->
+  <div class="note-modal-backdrop" id="noteModalBackdrop" aria-hidden="true">
+    <div class="note-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+      <svg class="corner-flourish corner-tl" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M4 56 V16 Q4 4 16 4 H56"/>
+        <path d="M12 36 V20 Q12 12 20 12 H36"/>
+        <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+      </svg>
+      <svg class="corner-flourish corner-tr" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M4 56 V16 Q4 4 16 4 H56"/>
+        <path d="M12 36 V20 Q12 12 20 12 H36"/>
+        <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+      </svg>
+      <svg class="corner-flourish corner-bl" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M4 56 V16 Q4 4 16 4 H56"/>
+        <path d="M12 36 V20 Q12 12 20 12 H36"/>
+        <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+      </svg>
+      <svg class="corner-flourish corner-br" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M4 56 V16 Q4 4 16 4 H56"/>
+        <path d="M12 36 V20 Q12 12 20 12 H36"/>
+        <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+      </svg>
+
+      <button class="modal-close-btn" id="noteModalClose" type="button" aria-label="Close note">×</button>
+
+      <p class="note-modal-kicker" id="noteModalKicker">From Our Paper Vault</p>
+      <h2 class="note-modal-title" id="noteModalTitle">Open when…</h2>
+
+      <div class="ornate-divider modal-divider" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 40 40" fill="#6e1f2a">
+          <path d="M20 19 C20 11, 11 7, 11 14 C11 18, 16 19, 20 19 Z"/>
+          <path d="M20 19 C28 19, 32 10, 25 10 C21 10, 20 15, 20 19 Z"/>
+          <path d="M20 20 C20 28, 29 32, 29 25 C29 21, 24 20, 20 20 Z"/>
+          <path d="M20 20 C12 20, 8 29, 15 29 C19 29, 20 24, 20 20 Z"/>
+        </svg>
+      </div>
+
+      <div class="note-modal-body" id="noteModalBody"></div>
+
+      <div class="note-modal-actions">
+        <button class="btn-outline" id="noteResealBtn" type="button">
+          Fold &amp; Re-seal
+        </button>
+        <button class="btn-burgundy btn-small" id="noteKeepOpenBtn" type="button">
+          Keep Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       FLOATING ANTIQUE PHONOGRAPH PLAYER
+       =================================================== -->
+  <aside class="phonograph-widget" id="phonographWidget" aria-label="Antique Phonograph Music Player">
+    <!-- Delicate Parchment Device-Volume Suggestion -->
+    <div class="phono-volume-hint" id="phonoVolumeHint" role="status" aria-live="polite">
+      <svg class="phono-hint-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+      <span id="phonoVolumeHintText">Turn up your device volume for a better experience.</span>
+      <button type="button" class="phono-hint-close" id="phonoHintClose" aria-label="Dismiss volume suggestion">×</button>
+    </div>
+
+    <!-- Miniature Antique Brass Horn Silhouette -->
+    <svg class="phono-horn" viewBox="0 0 110 88" aria-hidden="true">
+      <defs>
+        <linearGradient id="brassHornGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f0dcab"/>
+          <stop offset="35%" stop-color="#c9a15a"/>
+          <stop offset="72%" stop-color="#967032"/>
+          <stop offset="100%" stop-color="#5e4219"/>
+        </linearGradient>
+        <radialGradient id="hornBellGrad" cx="42%" cy="42%" r="58%">
+          <stop offset="0%" stop-color="#2c1912"/>
+          <stop offset="55%" stop-color="#694b21"/>
+          <stop offset="88%" stop-color="#c7a059"/>
+          <stop offset="100%" stop-color="#ecd5a0"/>
+        </radialGradient>
+      </defs>
+      <!-- Curved brass elbow pipe -->
+      <path d="M90 86 C92 66, 86 52, 74 44 C66 39, 60 36, 54 34" fill="none" stroke="url(#brassHornGrad)" stroke-width="9" stroke-linecap="round"/>
+      <path d="M90 86 C92 66, 86 52, 74 44" fill="none" stroke="rgba(255, 244, 208, 0.45)" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- Horn flared body -->
+      <path d="M72 48 C58 46, 38 52, 22 64 C9 46, 8 24, 18 10 C35 18, 55 28, 72 40 Z" fill="url(#brassHornGrad)" stroke="#5c4018" stroke-width="1.2" stroke-linejoin="round"/>
+      <!-- Scalloped horn bell ribs -->
+      <path d="M22 64 C30 50, 46 42, 69 44" fill="none" stroke="rgba(92, 64, 24, 0.45)" stroke-width="1"/>
+      <path d="M18 10 C32 22, 48 31, 70 41" fill="none" stroke="rgba(255, 246, 214, 0.48)" stroke-width="1.1"/>
+      <!-- Dark inner bell opening -->
+      <ellipse cx="19" cy="37" rx="13" ry="27" transform="rotate(-6 19 37)" fill="url(#hornBellGrad)" stroke="#704f1e" stroke-width="1.4"/>
+      <ellipse cx="21" cy="37" rx="6" ry="13" transform="rotate(-6 21 37)" fill="#20110c" opacity="0.82"/>
+    </svg>
+
+    <!-- Main Mahogany Walnut Phonograph Cabinet -->
+    <div class="phono-cabinet">
+      <!-- Brass Corner Rivets -->
+      <span class="phono-rivet rivet-tl" aria-hidden="true"></span>
+      <span class="phono-rivet rivet-tr" aria-hidden="true"></span>
+      <span class="phono-rivet rivet-bl" aria-hidden="true"></span>
+      <span class="phono-rivet rivet-br" aria-hidden="true"></span>
+
+      <!-- Collapse / Expand Toggle -->
+      <button
+        type="button"
+        class="phono-collapse-btn"
+        id="phonoCollapseBtn"
+        aria-label="Minimize phonograph"
+        title="Minimize or expand phonograph"
+      >
+        <svg id="phonoCollapseIcon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        <svg id="phonoExpandIcon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="display:none;">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </button>
+
+      <!-- Turntable Deck: Spinning Shellac Record + Pivoting Brass Tonearm -->
+      <div class="phono-deck-row">
+        <button
+          type="button"
+          class="phono-turntable"
+          id="phonoTurntableBtn"
+          aria-label="Play or pause phonograph record"
+          title="Tap the record to play or pause"
+        >
+          <svg class="phono-record-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <radialGradient id="recordVinylGrad" cx="35%" cy="30%" r="75%">
+                <stop offset="0%" stop-color="#3a302b"/>
+                <stop offset="40%" stop-color="#1d1613"/>
+                <stop offset="100%" stop-color="#100b09"/>
+              </radialGradient>
+              <radialGradient id="recordLabelGrad" cx="40%" cy="35%" r="70%">
+                <stop offset="0%" stop-color="#9e2f3f"/>
+                <stop offset="100%" stop-color="#5d1721"/>
+              </radialGradient>
+            </defs>
+            <!-- Outer Brass Platter Rim -->
+            <circle cx="50" cy="50" r="48" fill="#a88346" stroke="#5f4419" stroke-width="1.4"/>
+            <!-- Spinning Shellac Record -->
+            <g class="phono-disc-spin">
+              <circle cx="50" cy="50" r="45" fill="url(#recordVinylGrad)"/>
+              <!-- Subtle record grooves -->
+              <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,244,224,0.09)" stroke-width="0.8"/>
+              <circle cx="50" cy="50" r="35" fill="none" stroke="rgba(255,244,224,0.1)" stroke-width="0.7"/>
+              <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,244,224,0.08)" stroke-width="0.8"/>
+              <circle cx="50" cy="50" r="25" fill="none" stroke="rgba(255,244,224,0.1)" stroke-width="0.7"/>
+              <!-- Warm light sheen across grooves -->
+              <path d="M50 5 A45 45 0 0 1 88 26 L50 50 Z" fill="rgba(255, 240, 210, 0.08)"/>
+              <path d="M50 95 A45 45 0 0 1 12 74 L50 50 Z" fill="rgba(255, 240, 210, 0.07)"/>
+              <!-- Burgundy & Gold Center Label -->
+              <circle cx="50" cy="50" r="17" fill="url(#recordLabelGrad)" stroke="#d4bc8b" stroke-width="1.2"/>
+              <circle cx="50" cy="50" r="13.5" fill="none" stroke="rgba(246, 239, 226, 0.35)" stroke-width="0.7" stroke-dasharray="2 2"/>
+              <!-- Tiny emblem dot on label so rotation is visibly clear -->
+              <circle cx="50" cy="40.5" r="1.4" fill="#d4bc8b"/>
+              <circle cx="50" cy="50" r="2.6" fill="#d4bc8b" stroke="#421017" stroke-width="0.8"/>
+            </g>
+          </svg>
+
+          <!-- Pivoting Antique Brass Tonearm -->
+          <svg class="phono-tonearm" viewBox="0 0 60 80" aria-hidden="true">
+            <defs>
+              <linearGradient id="armBrassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f0d9a3"/>
+                <stop offset="50%" stop-color="#b58d48"/>
+                <stop offset="100%" stop-color="#6b4d1d"/>
+              </linearGradient>
+            </defs>
+            <!-- Pivot Base -->
+            <circle cx="42" cy="14" r="9" fill="url(#armBrassGrad)" stroke="#4f3613" stroke-width="1.2"/>
+            <circle cx="42" cy="14" r="4" fill="#6b4d1d" stroke="#ebd49f" stroke-width="0.8"/>
+            <!-- Curved Brass Arm Tube -->
+            <path d="M42 14 L40 44 L22 65" fill="none" stroke="url(#armBrassGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M42 14 L40 44 L22 65" fill="none" stroke="rgba(255,248,220,0.45)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Cartridge / Stylus Head -->
+            <rect x="14" y="61" width="11" height="10" rx="2" transform="rotate(42 19.5 66)" fill="#c9a25c" stroke="#4f3613" stroke-width="1"/>
+          </svg>
+        </button>
+
+        <!-- Engraved Brass Nameplate + Controls -->
+        <div class="phono-panel">
+          <div class="phono-nameplate">
+            <span class="music-track-label" id="musicTrackLabel">Our Song</span>
+            <span class="music-sub-label" id="musicStatusLabel">Needle up · Paused</span>
+          </div>
+
+          <div class="phono-controls">
+            <button class="music-play-btn" id="musicPlayBtn" type="button" aria-label="Play phonograph">
+              <svg id="playIcon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6,4 20,12 6,20"/>
+              </svg>
+              <svg id="pauseIcon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display:none;" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16"/>
+                <rect x="14" y="4" width="4" height="16"/>
+              </svg>
+            </button>
+
+            <div class="phono-volume-wrap" title="Phonograph volume">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+              </svg>
+              <input
+                type="range"
+                class="music-volume"
+                id="musicVolume"
+                min="0"
+                max="1"
+                step="0.02"
+                value="0.75"
+                aria-label="Phonograph Volume"
+              />
+            </div>
+          </div>
+
+          <div class="phono-actions">
+            <label class="music-upload-label" title="Choose a different MP3 or audio file">
+              <input type="file" id="musicFileInput" class="music-file-input" accept="audio/*" />
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="16" r="3"/>
+              </svg>
+              Change Song
+            </label>
+
+            <button
+              type="button"
+              class="music-reset-btn"
+              id="musicResetBtn"
+              title="Switch back to the default song"
+              aria-label="Switch back to the default song"
+              style="display:none;"
+            >
+              Default
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Hidden HTML5 Audio Element for folder default song or custom uploaded song -->
+  <audio id="vaultAudio" loop preload="metadata" playsinline></audio>
+
+  <script src="script.js?v=4"></script>
+</body>
+</html>
