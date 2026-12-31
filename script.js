@@ -488,7 +488,7 @@
     const bodyHTML = [
       `<p class="note-salutation">My dearest Clover,</p>`,
       ...note.paragraphs.map((p) => `<p>${p}</p>`),
-      `<p class="note-signoff">${note.signoff}<span class="note-sig-name">Your favourite person</span></p>`
+      `<p class="note-signoff">${note.signoff}<span class="note-sig-name">Ruoshh</span></p>`
     ].join('');
 
     noteModalBody.innerHTML = bodyHTML;
